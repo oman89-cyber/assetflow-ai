@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Menu -->
+    <menuitem id="menu_assetflow_dashboard"
+              name="Dashboard"
+              parent="menu_assetflow_root"
+              action="action_open_assetflow_dashboard"
+              sequence="5"/>
+</odoo>

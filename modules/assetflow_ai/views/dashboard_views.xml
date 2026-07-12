@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Executive Dashboard Form View -->
+    <record id="view_assetflow_dashboard_form" model="ir.ui.view">
+        <field name="name">assetflow.dashboard.form</field>
+        <field name="model">assetflow.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Executive Dashboard" create="false" delete="false">
+                <sheet class="o_dashboard_sheet p-4">
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                        <div>
+                            <h2 class="text-primary fw-bold mb-1">Executive Decision Dashboard</h2>
+                            <p class="text-muted mb-0">Real-time enterprise asset telemetry and automated AI decisions.</p>
+                        </div>
+                        <div>
+                            <button name="action_refresh" string="Refresh Dashboard" type="object" class="btn btn-primary rounded-pill px-4"/>
+                        </div>
+                    </div>
+
+                    <!-- Row 1: KPI Cards -->
+                    <div class="row g-4 mb-4">
+                        <!-- Total Assets -->
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-uppercase text-muted fw-semibold small">Total Assets</span>
+                                        <span class="badge rounded-pill bg-primary bg-opacity-10 text-primary px-3 py-2">
+                                            <i class="fa fa-cubes fa-lg"/>
+                                        </span>
+                                    </div>
+                                    <h1 class="fw-bold mb-1 text-dark">
+                                        <field name="total_assets" readonly="1"/>
+                                    </h1>
+                                    <small class="text-muted">Registered in database</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Available Assets -->
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-uppercase text-muted fw-semibold small">Available Assets</span>
+                                        <span class="badge rounded-pill bg-success bg-opacity-10 text-success px-3 py-2">
+                                            <i class="fa fa-check-circle fa-lg"/>
+                                        </span>
+                                    </div>
+                                    <h1 class="fw-bold mb-1 text-success">
+                                        <field name="available_assets" readonly="1"/>
+                                    </h1>
+                                    <small class="text-muted">Unassigned &amp; ready</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Allocated Assets -->
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-uppercase text-muted fw-semibold small">Allocated Assets</span>
+                                        <span class="badge rounded-pill bg-info bg-opacity-10 text-info px-3 py-2">
+                                            <i class="fa fa-user-circle fa-lg"/>
+                                        </span>
+                                    </div>
+                                    <h1 class="fw-bold mb-1 text-info">
+                                        <field name="allocated_assets" readonly="1"/>
+                                    </h1>
+                                    <small class="text-muted">Assigned with locations</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- In Maintenance -->
+                        <div class="col-md-3">
+                            <div class="card border-0 shadow-sm bg-light h-100">
+                                <div class="card-body p-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="text-uppercase text-muted fw-semibold small">In Maintenance</span>
+                                        <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning px-3 py-2">
+                                            <i class="fa fa-wrench fa-lg"/>
+                                        </span>
+                                    </div>
+                                    <h1 class="fw-bold mb-1 text-warning">
+                                        <field name="maintenance_assets" readonly="1"/>
+                                    </h1>
+                                    <small class="text-muted">Under active maintenance</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Financials & AI Telemetry -->
+                    <div class="row g-4">
+                        <!-- Total Asset Value -->
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm bg-dark text-white h-100">
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="text-uppercase fw-semibold small text-white-50">Total Asset Value</span>
+                                            <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2">
+                                                <i class="fa fa-usd fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h2 class="fw-bold display-6 mb-0 text-white">
+                                            <field name="total_value" readonly="1"/>
+                                        </h2>
+                                    </div>
+                                    <small class="text-white-50">Combined valuation of all tracked inventory.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estimated Business Loss -->
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm bg-light h-100">
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="text-uppercase text-muted fw-semibold small">Est. Business Loss</span>
+                                            <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger px-3 py-2">
+                                                <i class="fa fa-exclamation-triangle fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h2 class="fw-bold mb-0 text-danger">
+                                            <field name="estimated_loss" readonly="1"/>
+                                        </h2>
+                                    </div>
+                                    <small class="text-muted">Estimated loss due to asset downtime.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's AI Decisions -->
+                        <div class="col-md-4">
+                            <div class="card border-0 shadow-sm bg-primary text-white h-100">
+                                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                                    <div class="mb-4">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="text-uppercase fw-semibold small text-white-50">Today's AI Decisions</span>
+                                            <span class="badge rounded-pill bg-white bg-opacity-10 text-white px-3 py-2">
+                                                <i class="fa fa-bolt fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h2 class="fw-bold mb-0 text-white">
+                                            <field name="ai_decisions_count" readonly="1"/>
+                                        </h2>
+                                    </div>
+                                    <small class="text-white-50">Autonomous decisions executed today.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3: Business Loss Breakdown -->
+                    <div class="mt-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1 text-danger">
+                                    <i class="fa fa-exclamation-circle me-2"/>Business Loss Analysis
+                                </h5>
+                                <small class="text-muted">Computed in real-time from your asset inventory data.</small>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <!-- Idle Assets -->
+                            <div class="col-md-3">
+                                <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #dc3545 !important;">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <div class="text-uppercase text-muted fw-semibold small mb-1">Idle Assets</div>
+                                                <div class="text-muted" style="font-size: 11px;">Active, no location assigned</div>
+                                            </div>
+                                            <span class="badge rounded-pill bg-danger bg-opacity-10 text-danger p-2">
+                                                <i class="fa fa-pause-circle fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h3 class="fw-bold text-danger mb-0">
+                                            <field name="loss_idle_assets" readonly="1"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Unused Licenses -->
+                            <div class="col-md-3">
+                                <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #fd7e14 !important;">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <div class="text-uppercase text-muted fw-semibold small mb-1">Unused Licenses</div>
+                                                <div class="text-muted" style="font-size: 11px;">Software utilization below 20%</div>
+                                            </div>
+                                            <span class="badge rounded-pill bg-warning bg-opacity-10 text-warning p-2">
+                                                <i class="fa fa-key fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h3 class="fw-bold text-warning mb-0">
+                                            <field name="loss_unused_licenses" readonly="1"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Maintenance Delay -->
+                            <div class="col-md-3">
+                                <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #ffc107 !important;">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <div class="text-uppercase text-muted fw-semibold small mb-1">Maintenance Delay</div>
+                                                <div class="text-muted" style="font-size: 11px;">Assets under active maintenance</div>
+                                            </div>
+                                            <span class="badge rounded-pill bg-warning bg-opacity-10 text-dark p-2">
+                                                <i class="fa fa-wrench fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h3 class="fw-bold mb-0" style="color: #e67e00;">
+                                            <field name="loss_maintenance_delay" readonly="1"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Duplicate Purchases -->
+                            <div class="col-md-3">
+                                <div class="card border-0 shadow-sm h-100" style="border-left: 4px solid #6f42c1 !important;">
+                                    <div class="card-body p-4">
+                                        <div class="d-flex justify-content-between align-items-start mb-3">
+                                            <div>
+                                                <div class="text-uppercase text-muted fw-semibold small mb-1">Duplicate Purchases</div>
+                                                <div class="text-muted" style="font-size: 11px;">Multiple assets in same category</div>
+                                            </div>
+                                            <span class="badge rounded-pill p-2" style="background: rgba(111,66,193,0.1); color: #6f42c1;">
+                                                <i class="fa fa-copy fa-lg"/>
+                                            </span>
+                                        </div>
+                                        <h3 class="fw-bold mb-0" style="color: #6f42c1;">
+                                            <field name="loss_duplicate_purchases" readonly="1"/>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Potential Savings Banner -->
+                        <div class="card border-0 shadow" style="background: linear-gradient(135deg, #1a7a4a 0%, #2ecc71 100%);">
+                            <div class="card-body p-4">
+                                <div class="row align-items-center">
+                                    <div class="col-md-8">
+                                        <div class="text-uppercase fw-semibold small text-white-50 mb-1">
+                                            <i class="fa fa-line-chart me-1"/> Potential Savings Identified
+                                        </div>
+                                        <p class="text-white mb-0" style="font-size: 13px;">
+                                            Total recoverable value by resolving idle assets, unused licenses,
+                                            maintenance delays, and duplicate purchases.
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="display-5 fw-bold text-white">
+                                            <field name="potential_savings" readonly="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Today's AI Decisions Feed -->
+                    <div class="mt-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1 text-primary">
+                                    <i class="fa fa-bolt me-2"/>Today's AI Decisions
+                                </h5>
+                                <small class="text-muted">Autonomous decisions generated by AssetFlow AI this session.</small>
+                            </div>
+                            <button name="%(action_assetflow_ai_decision)d" string="View All Decisions" type="action" class="btn btn-outline-primary btn-sm rounded-pill px-3"/>
+                        </div>
+
+                        <field name="today_decision_ids" mode="list" readonly="1">
+                            <tree string="Today's Decisions" create="false" delete="false" editable="false"
+                                  decoration-danger="priority == 'critical'"
+                                  decoration-warning="priority == 'high'"
+                                  decoration-info="priority == 'medium'">
+                                <field name="name" string="Decision"/>
+                                <field name="asset_id" string="Asset"/>
+                                <field name="decision_type" widget="badge"/>
+                                <field name="reason" string="Trigger"/>
+                                <field name="expected_saving" string="Expected Saving"/>
+                                <field name="priority" widget="badge"
+                                    decoration-danger="priority == 'critical'"
+                                    decoration-warning="priority == 'high'"
+                                    decoration-info="priority == 'medium'"
+                                    decoration-secondary="priority == 'low'"/>
+                                <field name="execution_status" widget="badge"
+                                    decoration-success="execution_status == 'executed'"
+                                    decoration-warning="execution_status == 'pending'"
+                                    decoration-danger="execution_status == 'rejected'"/>
+                            </tree>
+                        </field>
+
+                        <div class="text-center py-5 text-muted" invisible="today_decision_ids">
+                            <i class="fa fa-robot fa-3x mb-3 text-primary opacity-25"/>
+                            <p class="mb-1 fw-semibold">No AI decisions today yet.</p>
+                            <small>AssetFlow AI will generate decisions as it analyses your inventory.</small>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: AI Failure Predictions -->
+                    <div class="mt-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1" style="color: #e74c3c;">
+                                    <i class="fa fa-heartbeat me-2"/>AI Failure Predictions
+                                </h5>
+                                <small class="text-muted">Assets flagged as high or critical risk of failure.</small>
+                            </div>
+                            <button name="%(action_assetflow_ai_prediction)d" string="View All Predictions" type="action" class="btn btn-outline-danger btn-sm rounded-pill px-3"/>
+                        </div>
+
+                        <field name="high_risk_prediction_ids" mode="list" readonly="1" invisible="not high_risk_prediction_ids">
+                            <tree string="At-Risk Assets" create="false" delete="false" editable="false"
+                                  decoration-danger="risk_category == 'critical'"
+                                  decoration-warning="risk_category == 'high'">
+                                <field name="asset_id" string="Asset"/>
+                                <field name="failure_probability" string="Failure Probability (%)"/>
+                                <field name="predicted_failure_days" string="Within (Days)"/>
+                                <field name="prediction_date" string="Assessed On"/>
+                                <field name="risk_category" widget="badge"
+                                    decoration-danger="risk_category == 'critical'"
+                                    decoration-warning="risk_category == 'high'"
+                                    decoration-info="risk_category == 'medium'"
+                                    decoration-secondary="risk_category == 'low'"/>
+                                <field name="notes" string="Notes" optional="show"/>
+                            </tree>
+                        </field>
+
+                        <div class="text-center py-5 text-muted" invisible="high_risk_prediction_ids">
+                            <i class="fa fa-shield fa-3x mb-3 text-success opacity-50"/>
+                            <p class="mb-1 fw-semibold text-success">All assets are healthy.</p>
+                            <small>No high or critical failure predictions exist at this time.</small>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server Action: Open Executive Dashboard -->
+    <record id="action_open_assetflow_dashboard" model="ir.actions.server">
+        <field name="name">Executive Dashboard</field>
+        <field name="model_id" ref="model_assetflow_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+dashboard = env['assetflow.dashboard'].create({})
+action = {
+    'name': 'Executive Dashboard',
+    'type': 'ir.actions.act_window',
+    'res_model': 'assetflow.dashboard',
+    'res_id': dashboard.id,
+    'view_mode': 'form',
+    'target': 'current',
+}
+        </field>
+    </record>
+</odoo>

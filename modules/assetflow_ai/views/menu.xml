@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu -->
+    <menuitem id="menu_assetflow_root"
+              name="AssetFlow AI"
+              web_icon="assetflow_ai,static/description/icon.png"
+              sequence="10"/>
+
+    <!-- Operations Section -->
+    <menuitem id="menu_assetflow_operations"
+              name="Operations"
+              parent="menu_assetflow_root"
+              sequence="10"/>
+
+    <!-- Assets Action Menu -->
+    <menuitem id="menu_assetflow_asset"
+              name="Assets"
+              parent="menu_assetflow_operations"
+              action="action_assetflow_asset"
+              sequence="10"/>
+
+    <!-- AI Decisions Menu -->
+    <menuitem id="menu_assetflow_ai_decision"
+              name="AI Decisions"
+              parent="menu_assetflow_operations"
+              action="action_assetflow_ai_decision"
+              sequence="20"/>
+
+    <!-- AI Predictions Menu -->
+    <menuitem id="menu_assetflow_ai_prediction"
+              name="AI Predictions"
+              parent="menu_assetflow_operations"
+              action="action_assetflow_ai_prediction"
+              sequence="30"/>
+</odoo>

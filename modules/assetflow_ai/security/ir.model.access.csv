@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_assetflow_asset_user,assetflow.asset.user,model_assetflow_asset,group_assetflow_user,1,1,1,0
+access_assetflow_asset_manager,assetflow.asset.manager,model_assetflow_asset,group_assetflow_manager,1,1,1,1
+access_assetflow_dashboard_user,assetflow.dashboard.user,model_assetflow_dashboard,group_assetflow_user,1,1,1,1
+access_assetflow_dashboard_manager,assetflow.dashboard.manager,model_assetflow_dashboard,group_assetflow_manager,1,1,1,1
+access_assetflow_ai_decision_user,assetflow.ai.decision.user,model_assetflow_ai_decision,group_assetflow_user,1,1,1,1
+access_assetflow_ai_decision_manager,assetflow.ai.decision.manager,model_assetflow_ai_decision,group_assetflow_manager,1,1,1,1
+access_assetflow_ai_prediction_user,assetflow.ai.prediction.user,model_assetflow_ai_prediction,group_assetflow_user,1,0,0,0
+access_assetflow_ai_prediction_manager,assetflow.ai.prediction.manager,model_assetflow_ai_prediction,group_assetflow_manager,1,1,1,1

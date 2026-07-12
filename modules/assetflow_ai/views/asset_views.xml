@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_assetflow_asset_tree" model="ir.ui.view">
+        <field name="name">assetflow.asset.tree</field>
+        <field name="model">assetflow.asset</field>
+        <field name="arch" type="xml">
+            <tree decoration-success="status == 'active'" decoration-warning="status == 'maintenance'" decoration-muted="status == 'retired'">
+                <field name="asset_id"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="location"/>
+                <field name="value" sum="Total Value"/>
+                <field name="health_score" string="Health %"/>
+                <field name="risk_level" widget="badge"
+                    decoration-success="risk_level == 'low'"
+                    decoration-warning="risk_level == 'medium'"
+                    decoration-danger="risk_level in ['high', 'critical']"/>
+                <field name="ai_recommendation" widget="badge"/>
+                <field name="status" widget="badge"
+                    decoration-success="status == 'active'"
+                    decoration-warning="status == 'maintenance'"
+                    decoration-danger="status == 'retired'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_assetflow_asset_form" model="ir.ui.view">
+        <field name="name">assetflow.asset.form</field>
+        <field name="model">assetflow.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" string="Reactivate" type="object" class="oe_highlight" invisible="status == 'active'"/>
+                    <button name="action_maintenance" string="Put in Maintenance" type="object" class="oe_highlight" invisible="status == 'maintenance'"/>
+                    <button name="action_retire" string="Retire" type="object" class="btn-danger" invisible="status == 'retired'"/>
+                    <field name="status" widget="statusbar" statusbar_visible="active,maintenance,retired"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="asset_id" readonly="1"/>
+                        </h1>
+                        <label for="name" class="oe_edit_only"/>
+                        <h2>
+                            <field name="name" placeholder="e.g. MacBook Pro M3 Max"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" placeholder="e.g. Hardware, Software"/>
+                            <field name="serial_number"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="purchase_date"/>
+                            <field name="warranty_date"/>
+                            <field name="value"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Add asset description here..."/>
+                        </page>
+                        <page string="AI Intelligence" name="ai_intelligence">
+                            <!-- AI Health Cards -->
+                            <div class="row g-3 mt-1 mb-3">
+                                <!-- Health Score -->
+                                <div class="col-md-3">
+                                    <div class="card border-0 shadow-sm text-center p-3 h-100">
+                                        <div class="text-muted small text-uppercase fw-semibold mb-2">Health Score</div>
+                                        <div class="display-6 fw-bold text-success">
+                                            <field name="health_score" class="d-inline"/>%
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Risk Level -->
+                                <div class="col-md-3">
+                                    <div class="card border-0 shadow-sm text-center p-3 h-100">
+                                        <div class="text-muted small text-uppercase fw-semibold mb-2">Risk Level</div>
+                                        <div class="mt-2">
+                                            <field name="risk_level" widget="badge"
+                                                decoration-success="risk_level == 'low'"
+                                                decoration-warning="risk_level == 'medium'"
+                                                decoration-danger="risk_level in ['high', 'critical']"
+                                                class="fs-6 px-3 py-2"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Utilization -->
+                                <div class="col-md-3">
+                                    <div class="card border-0 shadow-sm text-center p-3 h-100">
+                                        <div class="text-muted small text-uppercase fw-semibold mb-2">Utilization</div>
+                                        <div class="display-6 fw-bold text-info">
+                                            <field name="utilization" class="d-inline"/>%
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Business Value -->
+                                <div class="col-md-3">
+                                    <div class="card border-0 shadow-sm text-center p-3 h-100">
+                                        <div class="text-muted small text-uppercase fw-semibold mb-2">Business Value</div>
+                                        <div class="mt-2">
+                                            <field name="business_value" widget="badge"
+                                                decoration-success="business_value == 'high'"
+                                                decoration-warning="business_value == 'medium'"
+                                                decoration-danger="business_value in ['low', 'critical']"
+                                                class="fs-6 px-3 py-2"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- AI Recommendation Banner -->
+                            <div class="card border-0 shadow-sm p-4 mt-2">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="text-muted small text-uppercase fw-semibold mb-1">
+                                            <i class="fa fa-bolt text-primary me-1"/> AI Recommendation
+                                        </div>
+                                        <h4 class="fw-bold mb-0">
+                                            <field name="ai_recommendation" widget="badge"
+                                                decoration-success="ai_recommendation == 'keep'"
+                                                decoration-warning="ai_recommendation in ['maintain', 'optimize']"
+                                                decoration-danger="ai_recommendation in ['retire', 'replace']"
+                                                class="fs-5 px-4 py-2"/>
+                                        </h4>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="text-muted small mb-1">Override Recommendation</div>
+                                        <field name="ai_recommendation" class="form-select form-select-sm" style="min-width: 180px;"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_assetflow_asset_kanban" model="ir.ui.view">
+        <field name="name">assetflow.asset.kanban</field>
+        <field name="model">assetflow.asset</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="category"/>
+                <field name="value"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="text-muted small">
+                                    <field name="asset_id"/>
+                                </div>
+                                <div class="mt-1" t-if="record.category.raw_value">
+                                    <span class="badge rounded-pill text-bg-light"><field name="category"/></span>
+                                </div>
+                                <div class="mt-2 d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-primary">Value: <field name="value"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_assetflow_asset_search" model="ir.ui.view">
+        <field name="name">assetflow.asset.search</field>
+        <field name="model">assetflow.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Asset" filter_domain="['|', ('name', 'ilike', self), ('asset_id', 'ilike', self)]"/>
+                <field name="category"/>
+                <field name="location"/>
+                <separator/>
+                <filter string="Active" name="filter_active" domain="[('status', '=', 'active')]"/>
+                <filter string="Maintenance" name="filter_maintenance" domain="[('status', '=', 'maintenance')]"/>
+                <filter string="Retired" name="filter_retired" domain="[('status', '=', 'retired')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Category" name="group_by_category" context="{'group_by': 'category'}"/>
+                    <filter string="Location" name="group_by_location" context="{'group_by': 'location'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

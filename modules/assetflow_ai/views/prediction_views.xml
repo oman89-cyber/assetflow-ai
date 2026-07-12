@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_assetflow_ai_prediction_tree" model="ir.ui.view">
+        <field name="name">assetflow.ai.prediction.tree</field>
+        <field name="model">assetflow.ai.prediction</field>
+        <field name="arch" type="xml">
+            <tree
+                decoration-danger="risk_category == 'critical'"
+                decoration-warning="risk_category == 'high'"
+                decoration-info="risk_category == 'medium'"
+                decoration-muted="risk_category == 'low'">
+                <field name="asset_id"/>
+                <field name="failure_probability" string="Failure Probability (%)"/>
+                <field name="predicted_failure_days" string="Within (Days)"/>
+                <field name="prediction_date"/>
+                <field name="risk_category" widget="badge"
+                    decoration-danger="risk_category == 'critical'"
+                    decoration-warning="risk_category == 'high'"
+                    decoration-info="risk_category == 'medium'"
+                    decoration-secondary="risk_category == 'low'"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_assetflow_ai_prediction_form" model="ir.ui.view">
+        <field name="name">assetflow.ai.prediction.form</field>
+        <field name="model">assetflow.ai.prediction</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="asset_id" class="oe_edit_only"/>
+                        <h1>
+                            <field name="asset_id" placeholder="Select Asset"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="failure_probability"/>
+                            <field name="predicted_failure_days"/>
+                            <field name="prediction_date"/>
+                        </group>
+                        <group>
+                            <field name="risk_category" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="notes" placeholder="Add prediction notes or supporting data points..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action -->
+    <record id="action_assetflow_ai_prediction" model="ir.actions.act_window">
+        <field name="name">AI Predictions</field>
+        <field name="res_model">assetflow.ai.prediction</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No AI predictions logged yet!
+            </p>
+            <p>
+                Create predictions to track which assets are at risk of failure.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action for Assets -->
+    <record id="action_assetflow_asset" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">assetflow.asset</field>
+        <field name="view_mode">tree,kanban,form,search</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first asset!
+            </p>
+            <p>
+                Track hardware, software, licenses, vehicles and more.
+            </p>
+        </field>
+    </record>
+</odoo>
